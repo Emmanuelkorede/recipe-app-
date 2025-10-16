@@ -1,0 +1,365 @@
+/* ========================================= */
+/* RESET + BASE STYLES */
+/* ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f5f6fa;
+  color: #2d3436;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  padding-top: 70px; /* Prevent header overlap */
+}
+
+/* ========================================= */
+/* HEADER (FIXED + CLEAN) */
+/* ========================================= */
+header {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 0.6rem 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2d3436;
+  text-decoration: none;
+}
+
+/* SEARCH BAR */
+.search {
+  padding: 0.5rem 1rem;
+  border: 1px solid #dfe6e9;
+  border-radius: 4px;
+  outline: none;
+  font-size: 1rem;
+  background: #fafafa;
+}
+
+.search-btn {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  background: #0984e3;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-btn:hover {
+  background: #74b9ff;
+}
+
+.fav-btn {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  background: #fdcb6e;
+  color: #2d3436;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fav-btn:hover {
+  background: #ffeaa7;
+}
+
+/* ========================================= */
+/* MAIN LAYOUT */
+/* ========================================= */
+.main-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 2rem auto;
+  gap: 2rem;
+  padding: 0 2rem;
+}
+
+/* ========================================= */
+/* RECIPE FORM */
+/* ========================================= */
+.recipie-form {
+  width: 320px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 90px;
+}
+
+.recipie-form label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.recipie-form input,
+.recipie-form textarea {
+  border: 1px solid #dfe6e9;
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  background: #fafafa;
+  resize: none;
+}
+
+.recipie-form .add-recipe {
+  background: #00b894;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.recipie-form .add-recipe:hover {
+  background: #55efc4;
+  color: #222;
+}
+
+/* ========================================= */
+/* RECIPE CONTAINER */
+/* ========================================= */
+.recipies {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: flex-start;
+}
+
+/* ========================================= */
+/* RECIPE CARD */
+/* ========================================= */
+.recipie-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  padding: 1.2rem 1.5rem;
+  width: 340px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: transform 0.2s ease;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+
+.recipie-card:hover {
+  transform: translateY(-4px);
+}
+
+.recipie-card .title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2d3436;
+  word-break: break-word;
+}
+
+.recipie-card .ingredients,
+.recipie-card .steps {
+  background: #fafafa;
+  border: 1px solid #dfe6e9;
+  border-radius: 6px;
+  padding: 0.6rem;
+  font-size: 0.95rem;
+  color: #636e72;
+  max-height: 150px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.recipie-card .ingredients::-webkit-scrollbar,
+.recipie-card .steps::-webkit-scrollbar {
+  width: 6px;
+}
+
+.recipie-card .ingredients::-webkit-scrollbar-thumb,
+.recipie-card .steps::-webkit-scrollbar-thumb {
+  background-color: #b2bec3;
+  border-radius: 4px;
+}
+
+/* ========================================= */
+/* BUTTONS INSIDE CARD */
+/* ========================================= */
+.recipie-card button {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: #dfe6e9;
+  color: #2d3436;
+  transition: background 0.2s;
+  margin-right: 0.4rem;
+}
+
+.recipie-card .delete-btn {
+  background: #d63031;
+  color: #fff;
+}
+
+.recipie-card .delete-btn:hover {
+  background: #ff7675;
+}
+
+.recipie-card .edit {
+  background: #00b894;
+  color: #fff;
+}
+
+.recipie-card .edit:hover {
+  background: #55efc4;
+}
+
+/* ========================================= */
+/* EDIT MODE STYLING */
+/* ========================================= */
+.recipie-card input.edited-title,
+.recipie-card textarea.edited-ingredients,
+.recipie-card textarea.edited-steps {
+  width: 100%;
+  border: 1px solid #dfe6e9;
+  border-radius: 6px;
+  padding: 0.6rem;
+  font-size: 1rem;
+  background: #fafafa;
+  color: #2d3436;
+  resize: none;
+  margin-bottom: 0.7rem;
+}
+
+.recipie-card textarea.edited-ingredients,
+.recipie-card textarea.edited-steps {
+  height: 100px;
+  overflow-y: auto;
+}
+
+.recipie-card textarea.edited-ingredients::-webkit-scrollbar,
+.recipie-card textarea.edited-steps::-webkit-scrollbar {
+  width: 6px;
+}
+
+.recipie-card textarea.edited-ingredients::-webkit-scrollbar-thumb,
+.recipie-card textarea.edited-steps::-webkit-scrollbar-thumb {
+  background-color: #b2bec3;
+  border-radius: 4px;
+}
+
+.recipie-card .card-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.recipie-card .card-actions .save {
+  background: #00b894;
+  color: #fff;
+}
+
+.recipie-card .card-actions .save:hover {
+  background: #55efc4;
+  color: #2d3436;
+}
+
+.recipie-card .card-actions .cancel {
+  background: #b2bec3;
+  color: #2d3436;
+}
+
+.recipie-card .card-actions .cancel:hover {
+  background: #dfe6e9;
+}
+
+/* ========================================= */
+/* FAVORITES PAGE */
+/* ========================================= */
+.favorites-recipies {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: flex-start;
+}
+
+.fav-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  padding: 1.2rem 1.5rem;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.fav-card:hover {
+  transform: translateY(-4px);
+}
+
+.fav-card h3 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2d3436;
+}
+
+.fav-card .ingredients,
+.fav-card .steps {
+  background: #fafafa;
+  border: 1px solid #dfe6e9;
+  border-radius: 6px;
+  padding: 0.6rem;
+  font-size: 0.95rem;
+  color: #636e72;
+  max-height: 130px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.fav-card button {
+  background: #d63031;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fav-card button:hover {
+  background: #ff7675;
+}
